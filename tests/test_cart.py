@@ -18,16 +18,16 @@ def test_remove_product(page):
     assert page.locator(".cart_item").count() == 0
 
 
-
 def test_product_in_cart(page):
-    page.goto("https://www.saucedemo.com/")
+    login = LoginPage(page)
+    login.open()
+    login.login("standard_user", "secret_sauce")
 
-    page.get_by_placeholder("Username").fill("standard_user")
-    page.get_by_placeholder("Password").fill("secret_sauce")  
-    
-    page.get_by_role("button", name="Login").click() 
-    page.locator(".inventory_item").first.get_by_role("button", name="Add to cart").click()
+    products = ProductsPage(page)
+    products.add_first_product_to_cart()
 
-    page.locator(".shopping_cart_link").click()
-    
+    cart = CartPage(page)
+    cart.open()
+
     assert page.get_by_text("Sauce Labs Backpack").is_visible()
+
